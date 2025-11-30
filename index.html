@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Pac-Man Maze Solver</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Pac-Man Maze Solver</h1>
+
+    <div class="controls-top">
+      <select id="mazeSelect" class="select"></select>
+      <button id="btnLoad" class="btn">Load Maze</button>
+      <button id="btnSolve" class="btn">Solve (BFS)</button>
+      <button id="btnPlay" class="btn">Animate Path</button>
+
+      <label class="speed-label">Speed
+        <input id="speedRange" type="range" min="40" max="400" value="120" />
+      </label>
+
+      <button id="btnReset" class="btn">Reset</button>
+
+      <div class="score">Score: <span id="scoreValue">0</span></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="left">
+      <div id="mazeContainer" class="maze-container" aria-label="maze"></div>
+    </section>
+
+    <aside class="right">
+      <div class="card">
+        <h2>Maze Editor</h2>
+        <label><input type="radio" name="editMode" value="wall" checked /> Wall</label><br/>
+        <label><input type="radio" name="editMode" value="path" /> Path</label><br/>
+        <label><input type="radio" name="editMode" value="pacman" /> Pac-Man (P)</label><br/>
+        <label><input type="radio" name="editMode" value="food" /> Food (F)</label><br/>
+        <label><input type="radio" name="editMode" value="ghost" /> Ghost (G)</label>
+
+        <input id="mazeName" placeholder="maze name (no spaces)" class="input" />
+        <textarea id="layoutText" placeholder="or paste layout here (rows newline)" class="textarea"></textarea>
+        <div class="editor-actions">
+          <button id="exportBtn" class="btn small">Export Grid → Text</button>
+          <button id="saveBtn" class="btn small">Save Maze (download)</button>
+        </div>
+      </div>
+
+      <div class="card" id="leaderboardCard">
+        <h3>Leaderboard</h3>
+        <div id="leaderboard">No data</div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
